@@ -326,6 +326,46 @@ a:focus {
   }
 }
 
+/* ------------------------------------------------ project tables (mobile) -- */
+
+.info-list-w-icon table {
+  hyphens: none;
+}
+
+@media (max-width: 600px) {
+  .responsive-table thead {
+    display: none;
+  }
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  .responsive-table tr {
+    border: 1px solid #ddd;
+    margin-bottom: 14px;
+  }
+  .responsive-table td {
+    border: none;
+    border-bottom: 1px solid #eee;
+  }
+  .responsive-table td:last-child {
+    border-bottom: none;
+  }
+  .responsive-table td:before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6E6E80;
+    margin-bottom: 3px;
+  }
+}
+
 /* ------------------------------------------------------------ utilities -- */
 
 .preloader-spinner {

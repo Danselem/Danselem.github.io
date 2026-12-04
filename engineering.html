@@ -176,6 +176,30 @@
               <div class="row">
                 <div class="col-xs-12 col-sm-12">
                   <div class="block-title">
+                    <h2>A climate answer the model cannot invent</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-text">
+                        <p>eThekwini has 110 wards and about 3.8 million people. Planners ask &ldquo;how many people in Umlazi are exposed to the 100-year riverine flood?&rdquo;, not &ldquo;what is the value for ward 84?&rdquo;. This consulting prototype answers questions in that form, joining ERA5 temperature, WorldPop population, Aqueduct flood layers, Census ward totals and the Durban Climate Action Plan.</p>
+                        <p>The rule is structural, not a prompt request. Every number is a precomputed mart row carrying its provenance. The agent has five read-only tools and cannot calculate; citations are derived from tool evidence rather than transcribed, and an uncited answer is converted to a refusal in code. A missing value is <code>200 insufficient</code>, never a zero. Asked about pluvial flooding, it refuses before spending a token, because pluvial flooding is not modelled and the catalogue says so.</p>
+                        <p>It is also measured. The assistant passes 50 of 52 items, including every abstention and adversarial case. Retrieval is scored separately on 23 questions with 99 labelled passages: <span style="white-space: nowrap;">recall@5 0.57</span>, <span style="white-space: nowrap;">recall@10 0.734</span>, <span style="white-space: nowrap;">hit@5 1.0</span>, <span style="white-space: nowrap;">MRR 0.887</span>. End to end, p95 latency is 3.2 s at $0.00019 per question.</p>
+                        <p>The first retrieval score was 0.50. Three defects explained it: chunks were 512 tokens but the embedding model read 256, so 36 per cent of chunks were embedded with half their text silently dropped; the lexical query required every word to appear, which OR-ing and heading indexes fixed; and equal fusion weight was beaten by 1.0/0.1. The page reports what is not published too &mdash; vulnerability, ward-level heat, pluvial flood, and an AWS stack that validates but was never applied.</p>
+                        <p><a href="projects/climate-resilience.html" class="btn btn-outline-primary btn-sm">Read the full analysis</a> <a href="https://github.com/Danselem/climate-resilience-ai" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">GitHub</a></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
                     <h2>Which of 443,455 radio sources are stars?</h2>
                   </div>
                 </div>
@@ -292,7 +316,7 @@
                     <div class="info-block-w-icon">
                       <div class="ci-text">
                         <ul>
-                          <li>Machine Learning Engineer (consultant, part-time) &mdash; Jan 2025 to present, Cape Town. Built the SAAO arXiv RAG system: Airflow ingestion, Docling PDF parsing, BM25 and vector search in OpenSearch, and citation-grounded answers from a local model stack.</li>
+                          <li>Machine Learning Engineer (consultant, part-time) &mdash; Jan 2025 to present, Cape Town. Built the SAAO arXiv RAG system: Airflow ingestion, Docling PDF parsing, BM25 and vector search in OpenSearch, and citation-grounded answers from a local model stack. Also built a climate-resilience prototype for eThekwini: deterministic indicator mart, Pydantic AI agent over read-only tools, hybrid retrieval, and a 48-item evaluation set.</li>
                           <li>Machine Learning Engineer (research intern, part-time) &mdash; Jun 2023 to Dec 2024, Nabafat AI. Evaluated the OpenVINO toolkit and NVIDIA MONAI on Intel GPUs; the work is covered by an NDA, so no further detail.</li>
                           <li>Research Data Scientist / Machine Learning Engineer &mdash; Feb 2021 to Sep 2024, SAAO.</li>
                           <li>Machine Learning Intern &mdash; Sep 2020 to Jan 2021, Ubenwa Health.</li>

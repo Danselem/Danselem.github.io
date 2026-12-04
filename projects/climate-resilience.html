@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Daniel Egbo — Climate Resilience Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An eThekwini pilot: deterministic climate indicators in an evidence-carrying mart, a Pydantic AI agent restricted to read-only tools, and a 48-item evaluation with recall@5 reported honestly." />
+  <meta name="keywords" content="climate resilience, eThekwini, Pydantic AI, RAG, pgvector, PostGIS, FastAPI, Terraform, evaluation, recall@k, Daniel Egbo" />
+  <meta name="author" content="Daniel Egbo" />
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../css/normalize.css" type="text/css">
+  <link rel="stylesheet" href="../css/bootstrap.min.css" type="text/css">
+  <link rel="stylesheet" href="../css/owl.carousel.css" type="text/css">
+  <link rel="stylesheet" href="../css/magnific-popup.css" type="text/css">
+  <link rel="stylesheet" href="../css/main.css" type="text/css">
+  <link rel="stylesheet" href="../css/cosmic.css" type="text/css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+  <script src="../js/modernizr.custom.js"></script>
+</head>
+<body class="page">
+  <div class="lm-animated-bg"></div>
+  <div class="preloader">
+    <div class="preloader-animation">
+      <div class="preloader-spinner"></div>
+    </div>
+  </div>
+  <div class="lmpixels-scroll-to-top"><i class="lnr lnr-chevron-up"></i></div>
+  <div class="page-scroll">
+    <div id="page_container" class="page-container bg-move-effect" data-animation="transition-flip-in-right">
+      <header id="site_header" class="header">
+        <div class="header-content clearfix">
+          <div class="text-logo">
+            <a href="../index.html">
+              <div class="logo-symbol">DE</div>
+              <div class="logo-text">Daniel <span>Egbo</span></div>
+            </a>
+          </div>
+          <div class="site-nav mobile-menu-hide">
+            <ul class="leven-classic-menu site-main-menu">
+              <li class="menu-item"><a href="../index.html">About Me</a></li>
+              <li class="menu-item"><a href="../research.html">Research</a></li>
+              <li class="menu-item"><a href="../engineering.html">AI Engineer</a></li>
+              <li class="menu-item"><a href="../publications.html">Publications</a></li>
+              <li class="menu-item current-menu-item"><a href="../projects.html">Projects</a></li>
+              <li class="menu-item"><a href="../awards.html">Awards</a></li>
+              <li class="menu-item"><a href="../talks.html">Talks</a></li>
+            </ul>
+          </div>
+          <a class="menu-toggle mobile-visible"><i class="fa fa-bars"></i></a>
+        </div>
+      </header>
+      <div id="main" class="site-main">
+        <div id="main-content" class="single-page-content">
+          <div id="primary" class="content-area">
+            <div class="page-title" style="text-align: center; padding: 40px 70px;">
+              <h1>Climate Resilience Intelligence</h1>
+              <div class="page-subtitle">
+                <h4>The model explains the numbers. It does not produce them.</h4>
+              </div>
+            </div>
+            <div class="cosmic-banner"></div>
+            <div id="content" class="page-content site-content single-post" role="main">
+
+              <!-- Overview -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>Overview</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-city"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>eThekwini has 110 wards and about 3.8 million people. A planner asks &ldquo;how many people in Umlazi are exposed to the 100-year riverine flood?&rdquo;, not &ldquo;what is the value for ward 84?&rdquo;. This pilot answers questions in that form, from published data: ERA5 temperature, WorldPop population, Aqueduct flood layers, Census ward totals, and the Durban Climate Action Plan.</p>
+                        <p>It is a consulting prototype, not a live service. The AWS stack is defined in Terraform and validates; it has never been applied, so there is no endpoint to click.</p>
+                        <p>The design rule is enforced in code rather than requested in a prompt: every number is a precomputed row in an indicator mart, with its provenance attached. The agent can look rows up, rank scopes and search documents. It cannot calculate, and it cannot answer without evidence.</p>
+                        <p>
+                          <a href="https://github.com/Danselem/climate-resilience-ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+                          <a href="https://github.com/Danselem/climate-resilience-ai/blob/main/docs/limitations.md" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">Limitations</a>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Overview -->
+
+              <!-- The rule -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>The Model Is Not Allowed to Do Arithmetic</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-shield-alt"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>Five read-only tools sit between the model and the data: <code>get_indicator</code>, <code>rank_scopes</code>, <code>coverage</code>, <code>explain</code>, and <code>search_documents</code>. Results are trimmed to five rows so one question cannot pull the whole mart into the prompt. Scope resolution happens inside the analytical tools, because when it was a tool of its own the model used it five times to re-resolve names it had already been given.</p>
+                        <p>A run is capped at four model calls and five tool calls. Citations are derived from the evidence the tools returned, never transcribed by the model. If an answer arrives without a citation, the guard converts it into a refusal. Flood answers have the pluvial caveat appended in post-processing if the model leaves it out, and an answer that contradicts its own evidence &mdash; &ldquo;no flood risk&rdquo; beside a positive exposure value &mdash; is refused.</p>
+                        <p>The consequence is visible in the boring cases. Asked how many people are exposed to pluvial flooding in ward 75, the system refuses before spending a token, because pluvial flooding is not modelled and the reason is in the catalogue. A missing value returns <code>200</code> with <code>status: insufficient</code>, never a 404 and never a zero.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /The rule -->
+
+              <!-- What it measures -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>What It Measures</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-temperature-high"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>Four indicator families are published for 1980&ndash;2025: heat, rainfall and dry spells, population exposure, and riverine/coastal flood exposure. Every row states the scope it applies to, so a grid-cell value is never presented as a ward value.</p>
+                        <table class="table table-bordered responsive-table" style="max-width: 760px;">
+                          <thead>
+                            <tr><th>Indicator</th><th>Result</th><th>What it is not</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr><td data-label="Indicator">Hot days, T<sub>max</sub> &ge; 35&nbsp;&deg;C</td><td data-label="Result">2.70 days in 2025; +0.36 days/decade, p &lt; 0.0001</td><td data-label="What it is not">Ward-level heat; the municipality spans five 0.25&deg; cells</td></tr>
+                            <tr><td data-label="Indicator">Annual rainfall</td><td data-label="Result">990.7 mm in 2025; +10.31 mm/decade, p = 0.70</td><td data-label="What it is not">A significant trend &mdash; it is reported as not significant</td></tr>
+                            <tr><td data-label="Indicator">Longest dry spell</td><td data-label="Result">21.1 days in 2025; +0.75 days/decade, p = 0.18</td><td data-label="What it is not">A significant trend</td></tr>
+                            <tr><td data-label="Indicator">Population</td><td data-label="Result">3,766,001 across 110 wards</td><td data-label="What it is not">Risk, or anything joined to a hazard by default</td></tr>
+                            <tr><td data-label="Indicator">100-year riverine flood</td><td data-label="Result">8.89% of municipal area (227.3 km&sup2;); 405,832 people (10.8%)</td><td data-label="What it is not">Pluvial flooding; the April 2022 KZN mechanism is out of scope</td></tr>
+                          </tbody>
+                        </table>
+                        <p>The flood rows are a placement check as much as a measurement. The most exposed wards sit on the Umgeni/Springfield reach, the Umlazi&ndash;Isipingo&ndash;Umhlatuzana system and the northern reaches near Tongaat &mdash; the corridors named in JICA&rsquo;s 2025 Durban survey and the Presidential Climate Commission&rsquo;s 2022 flood analysis. That checks where the water lands, not whether the depth is right: the hydrology is 10 km and the depth field is near-binary.</p>
+                        <p>Places are resolved through an authored gazetteer: 444 names, each kept only if its wards form one connected cluster, and each aggregation states its composition. Counts are summed, percentages are area-weighted, and densities sum detections over total area. A place that is not in the gazetteer is refused rather than guessed.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /What it measures -->
+
+              <!-- Evaluation -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>The Evaluation</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>Two things are scored separately, because they fail for different reasons. The assistant is tested on 52 items: 25 analytical questions where the expected mart row must appear in the citations, 8 document questions, 11 abstentions and 8 adversarial prompts. Fifty pass, a 96 per cent pass rate, including every abstention and every adversarial case.</p>
+                        <p>Retrieval is tested without the model on 23 questions with 99 labelled passages. The labels were written from the document text before any retrieval was run, so they describe the corpus rather than the retriever.</p>
+                        <table class="table table-bordered" style="max-width: 480px;">
+                          <thead>
+                            <tr><th>Retrieval</th><th>Value</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr><td>Recall@5</td><td>0.57</td></tr>
+                            <tr><td>Recall@10</td><td>0.734</td></tr>
+                            <tr><td>Hit@5</td><td>1.0</td></tr>
+                            <tr><td>MRR</td><td>0.887</td></tr>
+                            <tr><td>nDCG@5</td><td>0.62</td></tr>
+                          </tbody>
+                        </table>
+                        <p>The honest reading: every question has at least one relevant passage in the top five, and when retrieval finds one it is almost always first. But 43 per cent of the passages that answer a question are missing from the top five. That is not a number to hide behind &mdash; it is the next piece of work.</p>
+                        <p>End to end, the assistant ran at a p50 of 2.04 s and a p95 of 3.21 s, at a mean cost of $0.00019 per question on <code>amazon/nova-micro-v1</code>. The p95 target was 6 s and the budget was $0.004, so both hold with margin.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Evaluation -->
+
+              <!-- What broke -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>What the First Measurement Caught</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-wrench"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>The first retrieval score was 0.50 recall@5. Three defects were behind it, and each was reproduced before it was fixed.</p>
+                        <p><strong>The chunks did not fit the model.</strong> Chunking was set to 512 tokens, but the embedding model read 256, so 36 per cent of chunks were embedded with their second half silently discarded. Switching to <code>bge-base-en-v1.5</code>, with a 512-token window, made the existing chunks valid &mdash; and because chunk IDs are content hashes, the labels survived the change.</p>
+                        <p><strong>The lexical query asked for a conjunction.</strong> &ldquo;What does the plan say about sea level rise&rdquo; required a chunk containing every word. OR-ing the content words and indexing headings lifted lexical recall@5 from 0.047 to 0.383.</p>
+                        <p><strong>Equal fusion weight was expensive.</strong> The dense and lexical arms are not equally good. Sweeping the weight showed 1.0/0.1 beating 1.0/1.0 by seven points of recall@5 and eleven of nDCG.</p>
+                        <p>On the assistant side, the same discipline applied. Temperature was unset, so the same 48 items scored anywhere from 75 to 94 per cent across runs; pinning it at zero made the failures reproducible. One deterministic tool loop repeated an identical call seven times, so both ranking and search tools now state that their result is final. And &ldquo;how has annual rainfall changed since 1980&rdquo; did not look like a measurement question, so the model answered it with hot-day counts; change-along-a-series phrasing now triggers the existing refusal for unpublished rainfall trends.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /What broke -->
+
+              <!-- Limits -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>What It Refuses to Publish</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-ban"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>Pluvial flooding is not modelled. The April 2022 KwaZulu-Natal damage was largely pluvial, and no open metro-scale dataset exists for it, so every flood row carries that caveat and the assistant refuses pluvial questions rather than substituting riverine values.</p>
+                        <p>Vulnerability is withheld. Census 2022 ward totals are ingested, but they are not joined to the 110 ADM4 polygons &mdash; the ward counts differ &mdash; and the product carries no service, tenure or employment variables. Publishing a vulnerability index from population alone would be a guess dressed as an indicator.</p>
+                        <p>Ward-level heat is not published either. Five 0.25&deg; cells cannot distinguish 110 wards, and aggregating them would publish 110 copies of five values. Coastal exposure is zero at every return period, including 2080 RCP8.5; the same raster floods Maputo Bay, so the zero is a model result and is labelled as one rather than hidden.</p>
+                        <p>The AWS pilot is defined &mdash; RDS with PostGIS and pgvector, ECS Fargate for the API and report worker, an ALB, S3, SQS and CloudWatch &mdash; and validates, but it has not been applied. There is no TLS, no NAT gateway, and the cost figure (~$93/month) is an estimate.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Limits -->
+
+              <!-- Build -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>How It Is Put Together</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-layer-group"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>Python and uv throughout, with Pydantic AI for the agent, Postgres with PostGIS and pgvector for documents, FastAPI for the typed tool API, and Streamlit over that API so the interface cannot compute a value even by accident. One acquisition command runs the sources in dependency order; a blocked optional source is recorded as skipped, while a required source fails the build.</p>
+                        <p>Every run writes a manifest with input and output hashes, package versions and the git commit. Two builds from the same inputs produce the same <code>content_hash</code>, which excludes the run ID and timestamp. Seven architecture decisions are written down as ADRs, including the choice to precompute into a mart, to carry an evidence envelope on every number, and to publish coastal flood as a verified zero rather than delete the column.</p>
+                        <p>
+                          <a href="https://github.com/Danselem/climate-resilience-ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Repository</a>
+                          <a href="https://github.com/Danselem/climate-resilience-ai/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">Full README</a>
+                          <a href="https://github.com/Danselem/climate-resilience-ai/tree/main/docs/adr" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">ADRs</a>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Build -->
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer clearfix">
+        <div class="footer-social">
+          <ul class="footer-social-links">
+            <li><a href="https://scholar.google.com/citations?hl=en&user=bDLrlCEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+            <li><a href="https://github.com/Danselem" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/egbodaniel/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-copyrights">
+          <p>© 2026 Daniel Egbo · UCT/SAAO</p>
+          <p class="footer-credit">Cosmic imagery: NASA/ESA/CSA James Webb Space Telescope, “Cosmic Cliffs” in Carina (CC BY 4.0).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="../js/jquery-2.1.3.min.js"></script>
+  <script src="../js/imagesloaded.pkgd.min.js"></script>
+  <script src="../js/bootstrap.min.js"></script>
+  <script src="../js/jquery.shuffle.min.js"></script>
+  <script src="../js/masonry.pkgd.min.js"></script>
+  <script src="../js/owl.carousel.min.js"></script>
+  <script src="../js/jquery.magnific-popup.min.js"></script>
+  <script src="../js/validator.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
