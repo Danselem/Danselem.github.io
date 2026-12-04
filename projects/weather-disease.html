@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>Daniel Egbo — Weather Disease Prediction System</title>
+  <title>Daniel Egbo — Weather-Health MLOps</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Predicting disease outbreak risk from weather patterns using ML" />
-  <meta name="keywords" content="vcard, resposnive, retina, resume, jquery, css3, bootstrap, portfolio" />
-  <meta name="author" content="lmpixels" />
+  <meta name="description" content="An end-to-end MLOps platform: DVC versioning, a champion promotion contract in MLflow, Evidently drift gating with a low-sample guard, and a retrain loop that cannot ship without a human." />
+  <meta name="keywords" content="MLOps, DVC, MLflow, Evidently, FastAPI, Terraform, Cloud Run, drift detection, model registry, Daniel Egbo" />
+  <meta name="author" content="Daniel Egbo" />
   <link rel="shortcut icon" href="../favicon.ico">
   <link rel="stylesheet" href="../css/normalize.css" type="text/css">
   <link rel="stylesheet" href="../css/bootstrap.min.css" type="text/css">
@@ -39,6 +39,8 @@
           <div class="site-nav mobile-menu-hide">
             <ul class="leven-classic-menu site-main-menu">
               <li class="menu-item"><a href="../index.html">About Me</a></li>
+              <li class="menu-item"><a href="../research.html">Research</a></li>
+              <li class="menu-item"><a href="../engineering.html">AI Engineer</a></li>
               <li class="menu-item"><a href="../publications.html">Publications</a></li>
               <li class="menu-item current-menu-item"><a href="../projects.html">Projects</a></li>
               <li class="menu-item"><a href="../awards.html">Awards</a></li>
@@ -52,10 +54,15 @@
         <div id="main-content" class="single-page-content">
           <div id="primary" class="content-area">
             <div class="page-title" style="text-align: center; padding: 40px 70px;">
-              <h1>Weather Disease Prediction System</h1>
+              <h1>Weather-Health MLOps</h1>
+              <div class="page-subtitle">
+                <h4>The model is a stand-in. The loop is the work.</h4>
+              </div>
             </div>
             <div class="cosmic-banner"></div>
             <div id="content" class="page-content site-content single-post" role="main">
+
+              <!-- Overview -->
               <div class="row">
                 <div class="col-xs-12 col-sm-12">
                   <div class="p-10"></div>
@@ -72,18 +79,26 @@
                         <i class="fas fa-cloud-sun-rain"></i>
                       </div>
                       <div class="ci-text">
-                        <p>End-to-end ML pipeline predicting disease outbreak risk from weather patterns using time-series models and geospatial data.</p>
-                        <p>Weather conditions significantly influence the spread of many infectious diseases. This system integrates historical weather data (temperature, rainfall, humidity) with disease surveillance records to build predictive models that forecast outbreak risks. The pipeline includes data ingestion, feature engineering, model training with LSTM and XGBoost, and a dashboard for visualizing risk maps.</p>
+                        <p>Every ML project I had built before this one stopped at a notebook with a good score. This one starts there and spends most of its time on the question the score does not answer: can I reproduce it, ship it, and notice when it stops working?</p>
+                        <p>It is an end-to-end MLOps system for an 11-class disease classifier built from weather and symptom data: DVC for data and artifacts, MLflow for experiments and a champion alias, FastAPI in Docker for serving, Evidently for drift, Terraform for the GCP deployment, and GitHub Actions for the gates in between. The classifier itself is deliberately easy. The next section says why.</p>
+                        <p>
+                          <a href="https://github.com/Danselem/weather_health" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+                          <a href="https://github.com/Danselem/weather_health/releases/download/v1.0.1/demo.mp4" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">Six-minute walkthrough</a>
+                          <a href="https://dagshub.com/Danselem/weather_health/experiments" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">Experiments</a>
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
+              <!-- /Overview -->
+
+              <!-- The model is a stand-in -->
               <div class="row">
                 <div class="col-xs-12 col-sm-12">
                   <div class="p-10"></div>
                   <div class="block-title">
-                    <h2>Links</h2>
+                    <h2>The Model Is a Stand-In</h2>
                   </div>
                 </div>
               </div>
@@ -91,23 +106,179 @@
                 <div class="col-xs-12 col-sm-12">
                   <div class="info-list-w-icon">
                     <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-flask"></i>
+                      </div>
                       <div class="ci-text">
-                        <p><a href="https://github.com/Danselem/weather_disease" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a></p>
+                        <p>The dataset is the public &ldquo;Weather-related disease prediction&rdquo; set: 5,200 rows and 51 columns, 4,981 after removing duplicates, 45 features, 11 disease classes. Cleaning it turned up the thing that determines how the whole project should be read: every cleaned feature combination maps to exactly one label. The data is deterministic by construction, so a model can recover the mapping almost perfectly because the mapping <em>is</em> the data-generating process.</p>
+                        <p>The ablation makes it concrete. Weather-only features reach 0.3761 accuracy. Symptoms alone reach 0.9870. The full set lands at 0.9799 &mdash; slightly worse than symptoms alone. Weather adds nothing here, and the model is learning symptom lookup, not weather-driven disease.</p>
+                        <figure style="margin: 22px auto; max-width: 100%; text-align: center;">
+                          <img src="../img/project/weather-health/ablation.png" alt="Feature ablation: weather-only features reach 0.3761 accuracy, symptoms-only 0.9870, and the full 45-feature set 0.9799" style="width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto;">
+                          <figcaption style="font-size: 0.85em; color: #555; margin-top: 8px;">Ablation on the held-out test set, same model family. Symptoms alone beat the full feature set.</figcaption>
+                        </figure>
+                        <p>So the 0.98 accuracy is a property of the synthetic dataset, not clinical skill. The rest of the numbers are reported with that caveat rather than as a headline: held-out accuracy 0.9789, macro F1 0.9793, five-fold cross-validation 0.9794 &plusmn; 0.0035, Brier score 0.0405, expected calibration error 0.0182. The model card and data card in the repository say the same thing in more detail.</p>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
+              <!-- /The model is a stand-in -->
+
+              <!-- The loop -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>The Loop</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-sync-alt"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>What the project demonstrates is the machinery around the model, and three properties of it are worth reading closely.</p>
+                        <p><strong>A deployment cannot promote itself.</strong> Training registers a run and writes metrics; promotion is an explicit move of the <code>@champion</code> alias in the MLflow registry, and the deploy step reads only that alias. Nothing in the training path can reach production on its own.</p>
+                        <p><strong>The drift gate separates drift from thin data.</strong> A monitoring window under 300 rows returns <code>insufficient_data</code> and alerts nobody, because a quiet week is not a distribution shift. A real shift is judged on the share of drifted features at dataset level, not on one noisy column crossing a threshold.</p>
+                        <p><strong>Retraining stops for a human.</strong> Sustained drift dispatches a workflow that retrains, evaluates, and passes the quality gate, then opens a pull request. It never deploys. A person merges.</p>
+                        <p>Everything else hangs off that skeleton: DVC owns data, models, reference data, metrics and plots; MLflow owns experiments and the champion alias; FastAPI serves a complete scikit-learn pipeline rather than a bare classifier, so scaling is never applied twice; predictions and feedback are logged so there is something to monitor at all.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /The loop -->
+
+              <!-- What broke -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>What Broke</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-wrench"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>The failures were more instructive than the final metrics, and fixing them changed how the system is put together.</p>
+                        <p><strong>The serving artifact was stale.</strong> Two copies of the model file had different hashes and scored 0.9820 and 0.9692 macro F1 on the same test set, so the API was quietly serving a different model than the one under evaluation. The fix was a single fetch path from MLflow, a <code>model_metadata.json</code>, a <code>MODEL_VERSION</code> build argument, and one canonical Dockerfile.</p>
+                        <p><strong>&ldquo;Best model&rdquo; selection was wrong.</strong> The registry query ordered by <code>metrics.F1</code>, and MLflow silently ignored the uppercase key, so it selected the first run. Lowercase <code>f1</code> ordered correctly and picked the <em>worst</em> one. The fix was to select on <code>metrics.loss</code>, exclude the parent run, and promote the winner to <code>@champion</code>.</p>
+                        <p><strong>DVC was decorative.</strong> Outputs were committed to Git, <code>.dvc</code> metadata was ignored, <code>dvc.lock</code> was missing, and the training stage declared a model file it never wrote. Now outputs are untracked, the pointers and lock are committed, every stage writes exactly its declared outputs, and CI runs <code>dvc repro</code> so a broken pipeline fails the build.</p>
+                        <p><strong>CI was theatre.</strong> The original workflow skipped tests and ignored mypy and Hadolint failures, and the deploy workflows sat in nested <code>.github</code> folders GitHub Actions never reads. A clean clone then failed on a missing Hydra environment config, because <code>.gitignore</code> contained <code>ENV/</code> and that matched <code>config/env</code> on a case-insensitive filesystem. Root-anchoring the rule fixed it. CI now gates lint, types, coverage, DVC reproduction, a model quality gate, a Docker smoke test, and Terraform validation.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /What broke -->
+
+              <!-- Monitoring -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>Monitoring</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-chart-line"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>Every prediction is logged with a request ID, the features, the label, confidence, top-k, model version, and latency. The API exposes <code>/feedback</code> for delayed ground truth and <code>/stats</code> for counts. A scheduled Cloud Run Job runs Evidently against a reference set pinned by DVC, writes drift and performance metrics, and renders them on an in-app <code>/monitoring</code> page, with Grafana for the local compose stack.</p>
+                        <figure style="margin: 22px auto; max-width: 100%; text-align: center;">
+                          <img src="../img/project/weather-health/monitoring.jpg" alt="The /monitoring page showing drift status, window size, row coverage, and accuracy against the pinned reference" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                          <figcaption style="font-size: 0.85em; color: #555; margin-top: 8px;">The <code>/monitoring</code> page: drift status, window size, log coverage, and accuracy against the pinned reference.</figcaption>
+                        </figure>
+                        <p>A failed report writes an alert and emails through Cloud Monitoring; repeated failures dispatch the retrain pull request. The local load check was unremarkable in the way you want: 317 requests in 20 seconds, 16.1 per second, zero failures, p50/p95/p99 of 13/27/38 ms against a warmed API with rate limiting off. The deployed service was rate-limited, so that is a local benchmark, not a production claim.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Monitoring -->
+
+              <!-- Deployment -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>The Deployment</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-cloud"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>The demo ran on GCP: Cloud Run behind a rate limit, Cloud SQL Postgres through the Cloud Run connector, Secret Manager for the connection string, Artifact Registry, and a daily Cloud Scheduler job at 06:00 UTC &mdash; all Terraform-managed with state in GCS and capped at five instances. I deployed it to run the loop under real network conditions, then captured the screenshots and a six-minute walkthrough and destroyed it to stop billing. Nothing is live now.</p>
+                        <figure style="margin: 22px auto; max-width: 100%; text-align: center;">
+                          <img src="../img/project/weather-health/demo-predict.jpg" alt="The deployed prediction endpoint returning a class label with confidence and top-k alternatives" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                          <figcaption style="font-size: 0.85em; color: #555; margin-top: 8px;">The deployed endpoint returning a class with confidence and top-k alternatives. The stack behind it was torn down after the walkthrough was recorded.</figcaption>
+                        </figure>
+                        <p>An AWS ECS stack is defined in the same repository behind private subnets, Secrets Manager, and remote state. Terraform validates it and Checkov scans it, but it is not applied &mdash; that would take someone else&rsquo;s AWS account. It is an infrastructure reference, not a deployed system, and I would rather say so than let it read as one.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Deployment -->
+
+              <!-- Next -->
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="p-10"></div>
+                  <div class="block-title">
+                    <h2>What I Would Do Next</h2>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-xs-12 col-sm-12">
+                  <div class="info-list-w-icon">
+                    <div class="info-block-w-icon">
+                      <div class="ci-icon">
+                        <i class="fas fa-road"></i>
+                      </div>
+                      <div class="ci-text">
+                        <p>The honest next step is not more platform. It is to test the weather premise at all. This dataset cannot answer whether weather drives disease, because symptoms dominate the label. The version worth building forecasts public ILI incidence from weather &mdash; CDC ILINet or ECDC &mdash; and scores it on mean absolute error against a seasonal-naive baseline with a time-based split. That is a forecasting problem rather than a classification one, and it is the first item on the roadmap in the repository.</p>
+                        <p><a href="https://github.com/Danselem/weather_health" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">Repository</a> <a href="https://github.com/Danselem/weather_health/blob/main/docs/blog.md" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">Full write-up</a></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- /Next -->
+
             </div>
           </div>
         </div>
       </div>
+
       <footer class="site-footer clearfix">
         <div class="footer-social">
           <ul class="footer-social-links">
-            <li><a href="https://scholar.google.com/citations?hl=en&user=bDLrlCEAAAAJ">Google Scholar</a></li>
+            <li><a href="https://scholar.google.com/citations?hl=en&user=bDLrlCEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
             <li><a href="https://github.com/Danselem" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/egbodaniel/" target="_blank">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/egbodaniel/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
         <div class="footer-copyrights">
